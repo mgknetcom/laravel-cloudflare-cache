@@ -6,6 +6,13 @@ All notable changes to this package are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `SECURITY.md`: private reporting through GitHub, what is in scope.
+- Dependabot: weekly grouped updates of the GitHub Actions and of the package's own dev tools.
+- Release workflow: a pushed `vX.Y.Z` tag becomes a GitHub Release with its `CHANGELOG.md` section,
+  after every check passes; a tag without changelog notes fails.
+
 ## [0.1.1] - 2026-12-29
 
 ### Fixed

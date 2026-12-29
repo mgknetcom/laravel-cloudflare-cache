@@ -25,7 +25,7 @@ def anchors(path):
 
 
 def check_links():
-    files = [os.path.join(ROOT, name) for name in ('README.md', 'README.bg.md', 'CHANGELOG.md')]
+    files = [os.path.join(ROOT, name) for name in ('README.md', 'README.bg.md', 'CHANGELOG.md', 'SECURITY.md')]
     files += glob.glob(os.path.join(ROOT, 'docs', '**', '*.md'), recursive=True)
     bad = 0
     for path in files:

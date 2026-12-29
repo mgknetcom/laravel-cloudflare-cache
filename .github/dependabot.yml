@@ -1,0 +1,22 @@
+# Weekly updates, grouped so one pull request covers a group. The tests workflow checks each one.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+    labels: [dependencies]
+
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    # Only the lock file of the package's own tests and tools; the ranges in composer.json are changed by hand.
+    versioning-strategy: lockfile-only
+    groups:
+      dev-tools:
+        patterns: ['*']
+    labels: [dependencies]

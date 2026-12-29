@@ -166,6 +166,10 @@ Rules) that marks them eligible for cache, and bypass the cache when a session o
 present so signed in users never get a shared page. Keep the origin `Cache-Control` short (for example
 `public, max-age=60`) and purge on changes with this package.
 
+## Security
+
+Report a vulnerability privately, not in a public issue: [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
