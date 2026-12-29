@@ -1,0 +1,10 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: max
+    # Config values and public input are checked at runtime too, so docblock types are not taken as proven.
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - src
+    tmpDir: build/phpstan
