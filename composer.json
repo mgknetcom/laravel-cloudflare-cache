@@ -46,7 +46,11 @@
         "test": "vendor/bin/pest",
         "docs": "python3 -I .github/scripts/check-docs.py",
         "lint": "vendor/bin/pint",
-        "analyse": "vendor/bin/phpstan analyse --memory-limit=1G"
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=1G",
+        "deps": [
+            "@composer outdated --direct",
+            "@composer audit"
+        ]
     },
     "config": {
         "sort-packages": true,

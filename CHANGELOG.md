@@ -9,9 +9,10 @@ All notable changes to this package are listed here. The format follows
 ### Added
 
 - `SECURITY.md`: private reporting through GitHub, what is in scope.
-- Dependabot: weekly grouped updates of the GitHub Actions and of the package's own dev tools.
+- `composer deps`: outdated direct dependencies and security advisories, run locally (no Dependabot, to save CI minutes).
 - Release workflow: a pushed `vX.Y.Z` tag becomes a GitHub Release with its `CHANGELOG.md` section,
-  after every check passes; a tag without changelog notes fails.
+  after every check passes; a tag without changelog notes fails. The tests workflow no longer runs
+  a second time on tags.
 
 ## [0.1.1] - 2026-12-29
 
