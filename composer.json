@@ -50,7 +50,18 @@
         "deps": [
             "@composer outdated --direct",
             "@composer audit"
-        ]
+        ],
+        "check": [
+            "@composer validate --strict",
+            "vendor/bin/pint --test",
+            "@analyse",
+            "@docs",
+            "@test",
+            "@composer audit"
+        ],
+        "hooks": "git config core.hooksPath .githooks",
+        "post-install-cmd": "@hooks",
+        "post-update-cmd": "@hooks"
     },
     "config": {
         "sort-packages": true,

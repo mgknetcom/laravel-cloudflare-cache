@@ -166,6 +166,13 @@ Rules) that marks them eligible for cache, and bypass the cache when a session o
 present so signed in users never get a shared page. Keep the origin `Cache-Control` short (for example
 `public, max-age=60`) and purge on changes with this package.
 
+## Developing the package
+
+`composer check` runs everything CI runs, on the local PHP: `composer validate`, Pint, Larastan, the
+docs check, the tests and `composer audit`. `composer install` turns on a pre-push hook that runs it
+before every `git push` (skip once with `git push --no-verify`). `composer deps` lists outdated
+dependencies. GitHub Actions runs only for pull requests, tags (releases) and by hand.
+
 ## Security
 
 Report a vulnerability privately, not in a public issue: [SECURITY.md](SECURITY.md).

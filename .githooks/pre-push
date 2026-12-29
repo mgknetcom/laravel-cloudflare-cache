@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs every check of the package before a push, locally instead of on GitHub Actions.
+# Skip once with: git push --no-verify
+exec composer check

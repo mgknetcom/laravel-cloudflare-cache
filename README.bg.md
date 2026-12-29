@@ -166,6 +166,14 @@ Cloudflare не кешира HTML по подразбиране. За да ке�
 вход, така че влезлите потребители никога не получават споделена страница. Дръжте `Cache-Control` от
 сървъра кратък (например `public, max-age=60`) и изчиствайте при промени с този пакет.
 
+## Разработка на пакета
+
+`composer check` пуска всичко, което пуска CI, с локалния PHP: `composer validate`, Pint, Larastan,
+проверката на документацията, тестовете и `composer audit`. `composer install` включва pre-push
+hook, който я пуска преди всеки `git push` (еднократно се пропуска с `git push --no-verify`).
+`composer deps` показва остарелите зависимости. GitHub Actions върви само за pull requests, тагове
+(издания) и ръчно.
+
 ## Сигурност
 
 Уязвимост се съобщава лично, не в публичен issue: [SECURITY.md](SECURITY.md).

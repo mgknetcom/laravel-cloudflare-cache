@@ -9,6 +9,8 @@ All notable changes to this package are listed here. The format follows
 ### Added
 
 - `SECURITY.md`: private reporting through GitHub, what is in scope.
+- `composer check` (every CI check, locally) and a pre-push hook that runs it, turned on by `composer install`.
+  GitHub Actions no longer runs on every push to `main`.
 - `composer deps`: outdated direct dependencies and security advisories, run locally (no Dependabot, to save CI minutes).
 - Release workflow: a pushed `vX.Y.Z` tag becomes a GitHub Release with its `CHANGELOG.md` section,
   after every check passes; a tag without changelog notes fails. The tests workflow no longer runs

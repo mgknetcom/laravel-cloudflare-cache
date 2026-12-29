@@ -1,8 +1,8 @@
 name: tests
 
+# Locally the pre-push hook runs `composer check` instead. Here only pull requests from others and a
+# manual run; tags run the same checks in the release workflow.
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
