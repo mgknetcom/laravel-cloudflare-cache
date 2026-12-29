@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to this package are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-29
+
+### Added
+
+- `CloudflareCache` service and facade: `purgeEverything()`, `purgeUrls()`, `purgeTags()`,
+  `purgeHosts()`, `purgePrefixes()` through `POST /zones/{zone}/purge_cache` with a bearer token.
+  Input is trimmed, checked and de-duplicated, and split into requests of `batch_size` (30).
+- `PurgeResult` with `ok`, `skipped`, `ids`, `errors`, `requests` and the normalised items. Nothing is
+  sent while the package is disabled or the zone ID or token is missing.
+- `CloudflareCacheException` with the Cloudflare error codes and messages, never the token, and
+  `InvalidPurgeTarget` for input Cloudflare would refuse.
+- Retries on connection errors, 429 and 5xx answers.
+- Queued purges (`CloudflareCache::queue()`) with the `PurgeCloudflareCache` job: unique while it
+  waits, retried with backoff, final failure logged without the token. "Purge everything" is debounced.
+- Optional queued "purge everything" on `Cache::clear()` and `php artisan cache:clear`
+  (`purge_on_cache_flush`).
+- Commands `cloudflare-cache:purge` and `cloudflare-cache:verify`.
+- `CloudflareCache::tag()` and the `cloudflare.tags` middleware for the `Cache-Tag` header.
+- `CloudflareCache::fake()` with `assertPurgedEverything()`, `assertPurgedUrls()`, `assertPurgedTags()`,
+  `assertPurgedHosts()`, `assertPurgedPrefixes()` and `assertNothingPurged()`.
+
+[Unreleased]: https://github.com/mgknetcom/laravel-cloudflare-cache/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/mgknetcom/laravel-cloudflare-cache/releases/tag/v0.1.0
