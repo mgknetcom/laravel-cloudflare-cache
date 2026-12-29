@@ -50,6 +50,11 @@ final class Normalizer
                 $url = rtrim($baseUrl, '/').$url;
             }
 
+            // parse_url() breaks some bytes of a raw UTF-8 path, so the host goes to ASCII and the rest is encoded first.
+            if (preg_match('#^([a-z][a-z0-9+.-]*://)([^/?\#]*)(.*)$#is', $url, $m) === 1) {
+                $url = $m[1].self::asciiHost($m[2]).self::encodeNonAscii($m[3]);
+            }
+
             $parts = parse_url($url);
             $scheme = is_array($parts) ? strtolower($parts['scheme'] ?? '') : '';
 
@@ -57,10 +62,53 @@ final class Normalizer
                 throw InvalidPurgeTarget::make('URL', $url, 'expected a full http or https URL');
             }
 
+            $url = self::canonicalUrl($parts, $scheme, $url);
             $out[$url] = $url;
         }
 
         return array_values($out);
+    }
+
+    /**
+     * The form of the URL the cache sees: lower case scheme and host (international names in ASCII),
+     * non ASCII characters of the path and query percent encoded, no fragment and no user info.
+     *
+     * @param  array<string, int|string>  $parts
+     */
+    private static function canonicalUrl(array $parts, string $scheme, string $original): string
+    {
+        $host = self::asciiHost((string) $parts['host']);
+
+        if (! self::validHost($host)) {
+            throw InvalidPurgeTarget::make('URL', $original, 'expected a full http or https URL');
+        }
+
+        $url = $scheme.'://'.$host.(isset($parts['port']) ? ':'.$parts['port'] : '');
+        $url .= self::encodeNonAscii((string) ($parts['path'] ?? ''));
+
+        if (isset($parts['query']) && $parts['query'] !== '') {
+            $url .= '?'.self::encodeNonAscii((string) $parts['query']);
+        }
+
+        return $url;
+    }
+
+    private static function encodeNonAscii(string $value): string
+    {
+        return (string) preg_replace_callback('/[^\x21-\x7E]/', fn (array $m): string => rawurlencode($m[0]), $value);
+    }
+
+    /** Lower case host name; an international name becomes its ASCII (punycode) form when ext-intl is there. */
+    private static function asciiHost(string $host): string
+    {
+        $host = mb_strtolower($host);
+
+        if (preg_match('/[^\x00-\x7F]/', $host) === 1 && function_exists('idn_to_ascii')) {
+            $ascii = idn_to_ascii($host, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
+            $host = is_string($ascii) ? $ascii : $host;
+        }
+
+        return $host;
     }
 
     /**
@@ -103,7 +151,7 @@ final class Normalizer
         $out = [];
 
         foreach (self::strings($items) as $value) {
-            $host = strtolower(explode('/', self::withoutScheme($value), 2)[0]);
+            $host = self::asciiHost(explode('/', self::withoutScheme($value), 2)[0]);
 
             if (! self::validHost($host)) {
                 throw InvalidPurgeTarget::make('host', $value, 'expected a host name such as www.example.com');
@@ -133,7 +181,7 @@ final class Normalizer
             }
 
             $parts = explode('/', $prefix, 2);
-            $host = strtolower($parts[0]);
+            $host = self::asciiHost($parts[0]);
             $path = $parts[1] ?? null;
 
             if (! self::validHost($host)) {

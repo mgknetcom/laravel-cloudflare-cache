@@ -68,6 +68,8 @@ use Mgknetcom\CloudflareCache\Facades\CloudflareCache;
 
 CloudflareCache::purgeEverything();
 CloudflareCache::purgeUrls(['https://www.example.com/ads', '/ad/15-bike']); // пътят се слепва с app.url
+// Адресите се пращат както ги вижда кешът: хостът с малки букви, международен домейн като punycode
+// (иска ext-intl), кирилица в пътя кодирана с %, без #фрагмент.
 CloudflareCache::purgeTags(['cat-45', 'user-7']);
 CloudflareCache::purgeHosts(['static.example.com']);
 CloudflareCache::purgePrefixes(['www.example.com/blog']);

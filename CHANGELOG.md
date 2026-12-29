@@ -6,6 +6,19 @@ All notable changes to this package are listed here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-29
+
+### Fixed
+
+- URLs are purged in the form the cache sees: lower case scheme and host, international domain names
+  in ASCII (punycode, with `ext-intl`), non ASCII characters of the path and query percent encoded,
+  no fragment. Before, `HTTPS://Example.com/a`, `https://example.com/a#top` or a raw Cyrillic path
+  did not match the cached page. Hosts and prefixes get the same host handling.
+
+### Added
+
+- Tests for these cases, for a failure in a later batch and for a retried job that sends every batch again.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added

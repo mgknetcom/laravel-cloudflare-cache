@@ -68,6 +68,8 @@ use Mgknetcom\CloudflareCache\Facades\CloudflareCache;
 
 CloudflareCache::purgeEverything();
 CloudflareCache::purgeUrls(['https://www.example.com/ads', '/ad/15-bike']); // a path is joined to app.url
+// URLs are sent as the cache sees them: lower case host, punycode for international domains
+// (needs ext-intl), percent encoded non ASCII path, no #fragment.
 CloudflareCache::purgeTags(['cat-45', 'user-7']);
 CloudflareCache::purgeHosts(['static.example.com']);
 CloudflareCache::purgePrefixes(['www.example.com/blog']);

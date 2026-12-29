@@ -29,6 +29,9 @@
         "pestphp/pest": "^4.0|^5.0",
         "pestphp/pest-plugin-laravel": "^4.0|^5.0"
     },
+    "suggest": {
+        "ext-intl": "Purges URLs and hosts with international domain names in their ASCII form."
+    },
     "autoload": {
         "psr-4": {
             "Mgknetcom\\CloudflareCache\\": "src/"
